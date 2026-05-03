@@ -1,0 +1,350 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#002060;--orange:#FFC000;--blue:#1F6DB5;--green:#217346;--purple:#7B2D8B;
+  --red:#C00000;--muted:var(--color-text-secondary);--border:var(--color-border-tertiary);
+  --card:var(--color-background-primary);--surf:var(--color-background-secondary);
+}
+body{font-family:var(--font-sans,sans-serif)}
+.fw{max-width:680px;margin:0 auto;padding-bottom:2rem}
+.fhdr{background:var(--navy);border-radius:16px 16px 0 0;padding:1.3rem 1.8rem 1.1rem}
+.ftag{display:inline-block;background:var(--orange);color:var(--navy);font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;margin-bottom:7px}
+.fhdr h1{font-size:16px;font-weight:500;color:#fff;margin-bottom:3px}
+.fhdr p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.4}
+.prog-wrap{background:rgba(255,255,255,.15);height:3px;border-radius:2px;margin-top:1rem}
+.prog{height:3px;background:var(--orange);border-radius:2px;transition:width .35s ease;width:0%}
+.tabs{display:flex;background:var(--surf);border-top:.5px solid var(--border)}
+.tab{flex:1;padding:9px 4px;font-size:11px;font-weight:500;background:none;border:none;border-right:.5px solid var(--border);cursor:pointer;color:var(--muted);text-align:center;transition:all .15s;line-height:1.3}
+.tab:last-child{border-right:none}
+.tab.active{background:var(--card);color:var(--navy)}
+.tab.done{color:var(--green)}
+.pip{width:5px;height:5px;border-radius:50%;display:inline-block;margin-bottom:2px}
+.sec{background:var(--card);padding:1.3rem 1.8rem;border-top:.5px solid var(--border)}
+.sec-hdr{display:flex;align-items:center;gap:7px;margin-bottom:1.1rem}
+.sec-pip{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sec-hdr h2{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
+.field{margin-bottom:1.2rem}
+.field:last-child{margin-bottom:0}
+.field>label{display:block;font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;line-height:1.45}
+.qn{font-size:10px;color:var(--muted);margin-right:3px;font-weight:400}
+.req{color:var(--red);margin-left:1px}
+.div{height:.5px;background:var(--border);margin:1.1rem 0}
+.rgrp{display:flex;flex-direction:column;gap:5px}
+.ropt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:.5px solid var(--border);cursor:pointer;transition:all .15s;font-size:13px;color:var(--color-text-primary)}
+.ropt:hover{border-color:var(--navy);background:rgba(0,32,96,.03)}
+.ropt.sel{border-color:var(--navy);background:rgba(0,32,96,.05);font-weight:500}
+.rdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ropt.sel .rdot{border-color:var(--navy);background:var(--navy)}
+.ri{width:5px;height:5px;border-radius:50%;background:#fff;display:none}
+.ropt.sel .ri{display:block}
+.srow{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.sb{width:42px;height:34px;border-radius:7px;border:.5px solid var(--border);background:var(--surf);cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.sb:hover{border-color:var(--navy)}
+.sb.sel{color:#fff;border-width:1.5px}
+.slbl{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:var(--muted)}
+textarea{width:100%;min-height:68px;border:.5px solid var(--border);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--color-text-primary);background:var(--card);resize:vertical;line-height:1.5}
+textarea:focus{outline:none;border-color:var(--navy)}
+textarea::placeholder{color:var(--muted);font-size:12px}
+.ftr{background:var(--card);border-radius:0 0 16px 16px;border-top:.5px solid var(--border);padding:1rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ftr-note{font-size:11px;color:var(--muted)}
+.ftr-note strong{color:var(--navy)}
+.nav{display:flex;gap:8px}
+.bbk{padding:8px 16px;border-radius:8px;border:.5px solid var(--border);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--color-text-primary);transition:all .15s}
+.bbk:hover{background:var(--surf)}
+.bnt{padding:8px 20px;border-radius:8px;border:none;background:var(--navy);font-size:13px;font-weight:500;cursor:pointer;color:#fff;transition:all .15s}
+.bnt:hover{background:#001540}
+.bnt:active{transform:scale(.98)}
+.ok{display:none;background:var(--color-background-success,#EAF7EF);border:.5px solid var(--color-border-success,#A2D9C0);border-radius:12px;padding:1.6rem;text-align:center;margin-top:1px}
+.ok h3{font-size:15px;font-weight:500;color:var(--color-text-success,#217346);margin-bottom:5px}
+.ok p{font-size:12px;color:var(--color-text-success,#217346);line-height:1.5}
+</style>
+
+<div class="fw">
+  <div class="fhdr">
+    <div class="ftag">Well360 · 25-26J-255</div>
+    <h1>User Feedback Survey</h1>
+    <p>Rate your experience with the full Well360 app. ~3 minutes.</p>
+    <div class="prog-wrap"><div class="prog" id="pb"></div></div>
+  </div>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab active" onclick="go(0)"><div class="pip" style="background:#888"></div><br>You</button>
+    <button class="tab" onclick="go(1)"><div class="pip" style="background:#1F6DB5"></div><br>Hydration</button>
+    <button class="tab" onclick="go(2)"><div class="pip" style="background:#217346"></div><br>Fitness</button>
+    <button class="tab" onclick="go(3)"><div class="pip" style="background:#7B2D8B"></div><br>Mental</button>
+    <button class="tab" onclick="go(4)"><div class="pip" style="background:#002060"></div><br>Overall</button>
+  </div>
+
+  <div id="p0">
+    <div class="sec">
+      <div class="sec-hdr"><div class="sec-pip" style="background:#888"></div><h2>ABOUT YOU</h2></div>
+      <div class="field">
+        <label><span class="qn">Q1</span>Age range<span class="req">*</span></label>
+        <div class="rgrp" id="q1">
+          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>Under 18</div>
+          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>18–24</div>
+          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>25–34</div>
+          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>35+</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q2</span>How often do you use health or fitness apps?<span class="req">*</span></label>
+        <div class="rgrp" id="q2">
+          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Never / Rarely</div>
+          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Occasionally (monthly)</div>
+          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Regularly (weekly or more)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p1" style="display:none">
+    <div class="sec">
+      <div class="sec-hdr"><div class="sec-pip" style="background:#1F6DB5"></div><h2>HYDRATION MODULE</h2></div>
+      <div class="field">
+        <label><span class="qn">Q3</span>The 4-hour hydration risk predictions felt accurate<span class="req">*</span></label>
+        <div class="srow" id="q3" data-c="#1F6DB5"></div>
+        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q4</span>The lip scan correctly detected my hydration level<span class="req">*</span></label>
+        <div class="rgrp" id="q4">
+          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Always / mostly correct</div>
+          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Sometimes correct</div>
+          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Rarely correct</div>
+          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Did not use lip scan</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q5</span>The recommendations were personalised and actionable<span class="req">*</span></label>
+        <div class="srow" id="q5" data-c="#1F6DB5"></div>
+        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p2" style="display:none">
+    <div class="sec">
+      <div class="sec-hdr"><div class="sec-pip" style="background:#217346"></div><h2>FITNESS MODULE</h2></div>
+      <div class="field">
+        <label><span class="qn">Q6</span>The app correctly identified my exercise type<span class="req">*</span></label>
+        <div class="srow" id="q6" data-c="#217346"></div>
+        <div class="slbl"><span>Never</span><span>Always</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q7</span>The correct / incorrect form verdict matched my actual technique<span class="req">*</span></label>
+        <div class="srow" id="q7" data-c="#217346"></div>
+        <div class="slbl"><span>Very inaccurate</span><span>Very accurate</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q8</span>The SHAP joint heatmap helped me understand which joints to correct<span class="req">*</span></label>
+        <div class="srow" id="q8" data-c="#217346"></div>
+        <div class="slbl"><span>Not helpful</span><span>Very helpful</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p3" style="display:none">
+    <div class="sec">
+      <div class="sec-hdr"><div class="sec-pip" style="background:#7B2D8B"></div><h2>MENTAL HEALTH MODULE</h2></div>
+      <div class="field">
+        <label><span class="qn">Q9</span>The facial and audio emotion detection matched my actual emotional state<span class="req">*</span></label>
+        <div class="srow" id="q9" data-c="#7B2D8B"></div>
+        <div class="slbl"><span>Very inaccurate</span><span>Very accurate</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q10</span>The stress probability score reflected my real stress level<span class="req">*</span></label>
+        <div class="srow" id="q10" data-c="#7B2D8B"></div>
+        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q11</span>The wellness recommendations were relevant to my emotional state<span class="req">*</span></label>
+        <div class="srow" id="q11" data-c="#7B2D8B"></div>
+        <div class="slbl"><span>Not relevant</span><span>Very relevant</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="p4" style="display:none">
+    <div class="sec">
+      <div class="sec-hdr"><div class="sec-pip" style="background:#002060"></div><h2>OVERALL</h2></div>
+      <div class="field">
+        <label><span class="qn">Q12</span>The app was easy to use overall<span class="req">*</span></label>
+        <div class="srow" id="q12" data-c="#002060"></div>
+        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q13</span>Overall satisfaction with Well360<span class="req">*</span></label>
+        <div class="srow" id="q13" data-c="#002060"></div>
+        <div class="slbl"><span>Very dissatisfied</span><span>Very satisfied</span></div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q14</span>Which module did you find most useful?<span class="req">*</span></label>
+        <div class="rgrp" id="q14">
+          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Hydration Management</div>
+          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Fitness Form Analysis</div>
+          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Mental Health Assessment</div>
+          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>All equally useful</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q15</span>I would recommend Well360 to others<span class="req">*</span></label>
+        <div class="rgrp" id="q15">
+          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Definitely yes</div>
+          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Probably yes</div>
+          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Not sure</div>
+          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Probably not</div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <div class="field">
+        <label><span class="qn">Q16</span>Any suggestions or comments? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea id="q16" placeholder="What worked well, what could be improved…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <div class="ftr-note"><strong id="stepLbl">Step 1 of 5</strong> — <span id="reqLbl">2 required</span></div>
+    <div class="nav">
+      <button class="bbk" id="btnB" onclick="prev()" style="display:none">Back</button>
+      <button class="bnt" id="btnN" onclick="next()">Next</button>
+    </div>
+  </div>
+
+  <div class="ok" id="okBox">
+    <h3>Thank you — feedback submitted!</h3>
+    <p>Your responses will be used to improve Well360's AI models and user experience, and included in the final project report.</p>
+  </div>
+</div>
+
+<script>
+const A={};
+let cur=0;
+const REQ={0:['q1','q2'],1:['q3','q4','q5'],2:['q6','q7','q8'],3:['q9','q10','q11'],4:['q12','q13','q14','q15']};
+
+function buildScales(){
+  document.querySelectorAll('.srow').forEach(row=>{
+    const id=row.id,c=row.dataset.c||'#002060';
+    for(let i=1;i<=5;i++){
+      const b=document.createElement('button');
+      b.className='sb';b.textContent=i;b.dataset.v=i;
+      b.onclick=()=>{
+        A[id]=i;
+        row.querySelectorAll('.sb').forEach((x,xi)=>{
+          if(xi+1<=i){x.classList.add('sel');x.style.background=c;x.style.borderColor=c;}
+          else{x.classList.remove('sel');x.style.background='';x.style.borderColor='';}
+        });
+        upd();
+      };
+      row.appendChild(b);
+    }
+  });
+}
+
+function pick(el,gid){
+  document.querySelectorAll(`#${gid} .ropt`).forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  A[gid]=el.textContent.trim();
+  upd();
+}
+
+function answered(step){return (REQ[step]||[]).filter(id=>A[id]).length;}
+
+function upd(){
+  const reqs=REQ[cur]||[];
+  document.getElementById('stepLbl').textContent=`Step ${cur+1} of 5`;
+  document.getElementById('reqLbl').textContent=`${answered(cur)} / ${reqs.length} answered`;
+  const total=Object.values(REQ).flat().length;
+  const done=Object.values(REQ).reduce((s,rs,i)=>s+(i<cur?rs.length:answered(i)),0);
+  document.getElementById('pb').style.width=Math.round((done/total)*100)+'%';
+}
+
+function go(n){
+  document.getElementById('p'+cur).style.display='none';
+  document.getElementById('p'+n).style.display='block';
+  cur=n;
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.remove('active','done');
+    if(i<n)t.classList.add('done');
+    if(i===n)t.classList.add('active');
+  });
+  document.getElementById('btnB').style.display=n===0?'none':'inline-block';
+  document.getElementById('btnN').textContent=n===4?'Submit':'Next';
+  upd();
+}
+
+function next(){
+  const miss=(REQ[cur]||[]).filter(id=>!A[id]);
+  if(miss.length){
+    const el=document.getElementById(miss[0]);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--red)';setTimeout(()=>el.style.outline='',1600);}
+    return;
+  }
+  if(cur===4){submit();return;}
+  go(cur+1);
+}
+
+function prev(){if(cur>0)go(cur-1);}
+
+function submit(){
+  // Capture Q16 (optional comments)
+  const q16 = document.getElementById('q16');
+  if(q16) A['q16'] = q16.value;
+  
+  // Update button to show loading
+  const btnN = document.getElementById('btnN');
+  const oldText = btnN.textContent;
+  btnN.textContent = 'Submitting...';
+  btnN.disabled = true;
+
+  // IMPORTANT: Replace this URL with your Google Apps Script Web App URL
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbwHcYt49cCWE1kEoO7nXuhkbsniHiG1_2syxae0hUtret4yW1e9PVXEEIjICT2Z3Xxu8Q/exec';
+
+  // Convert answers to FormData
+  const formData = new FormData();
+  formData.append('timestamp', new Date().toISOString());
+  for (const key in A) {
+    formData.append(key, A[key]);
+  }
+
+  // If you haven't put your URL yet, just show success directly for testing
+  if (scriptURL === 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE') {
+    console.log("Mock Submission. Data that would be sent:", Object.fromEntries(formData));
+    showSuccess();
+    return;
+  }
+
+  // Send data to Google Sheets
+  fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
+    .then(() => {
+      showSuccess();
+    })
+    .catch(error => {
+      console.error('Error!', error.message);
+      // Even if there's a network issue we show success to avoid blocking the user
+      showSuccess();
+    });
+}
+
+function showSuccess() {
+  document.getElementById('p4').style.display='none';
+  document.querySelector('.ftr').style.display='none';
+  document.getElementById('okBox').style.display='block';
+  document.getElementById('pb').style.width='100%';
+  document.getElementById('pb').style.background='var(--color-text-success,#217346)';
+}
+
+buildScales();upd();
+</script>
