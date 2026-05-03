@@ -1,250 +1,522 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Well360 · User Feedback Survey</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#002060;--orange:#FFC000;--blue:#1F6DB5;--green:#217346;--purple:#7B2D8B;
-  --red:#C00000;--muted:var(--color-text-secondary);--border:var(--color-border-tertiary);
-  --card:var(--color-background-primary);--surf:var(--color-background-secondary);
+  --red:#C00000;--gray:#6B7280;--light:#F3F4F6;--border:#E5E7EB;--white:#fff;
+  --text:#111827;--text2:#6B7280;--card:#fff;--surf:#F9FAFB;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
 }
-body{font-family:var(--font-sans,sans-serif)}
-.fw{max-width:680px;margin:0 auto;padding-bottom:2rem}
-.fhdr{background:var(--navy);border-radius:16px 16px 0 0;padding:1.3rem 1.8rem 1.1rem}
-.ftag{display:inline-block;background:var(--orange);color:var(--navy);font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;margin-bottom:7px}
-.fhdr h1{font-size:16px;font-weight:500;color:#fff;margin-bottom:3px}
-.fhdr p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.4}
-.prog-wrap{background:rgba(255,255,255,.15);height:3px;border-radius:2px;margin-top:1rem}
-.prog{height:3px;background:var(--orange);border-radius:2px;transition:width .35s ease;width:0%}
-.tabs{display:flex;background:var(--surf);border-top:.5px solid var(--border)}
-.tab{flex:1;padding:9px 4px;font-size:11px;font-weight:500;background:none;border:none;border-right:.5px solid var(--border);cursor:pointer;color:var(--muted);text-align:center;transition:all .15s;line-height:1.3}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.5;color:var(--text);background:var(--light);min-height:100vh;padding:16px}
+
+/* ── Wrapper ── */
+.fw{max-width:640px;margin:0 auto;padding-bottom:32px}
+
+/* ── Logo bar ── */
+.logo-bar{background:#fff;border-radius:16px 16px 0 0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.logo-bar img{height:40px;width:auto;display:block}
+.logo-bar-tag{font-size:11px;font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase}
+
+/* ── Header ── */
+.fhdr{background:var(--navy);border-radius:0;padding:24px 24px 20px}
+.ftag{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:var(--navy);font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.fhdr h1{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-.01em}
+.fhdr p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
+.req-note{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px}
+.req-note strong{color:var(--orange)}
+
+/* ── Progress ── */
+.prog-track{display:flex;align-items:center;gap:10px;margin-top:16px}
+.prog-bar{flex:1;background:rgba(255,255,255,.2);height:5px;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--orange);border-radius:3px;transition:width .4s ease;width:0%}
+.prog-pct{font-size:12px;color:rgba(255,255,255,.75);white-space:nowrap;min-width:36px;text-align:right}
+
+/* ── Tabs ── */
+.tabs{display:flex;background:#fff;border-top:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:64px;padding:10px 6px;font-size:11px;font-weight:600;background:none;border:none;border-right:1px solid var(--border);border-bottom:3px solid transparent;cursor:pointer;color:var(--text2);text-align:center;transition:all .15s;line-height:1.3;letter-spacing:.02em}
 .tab:last-child{border-right:none}
-.tab.active{background:var(--card);color:var(--navy)}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);background:#F0F4FF}
 .tab.done{color:var(--green)}
-.pip{width:5px;height:5px;border-radius:50%;display:inline-block;margin-bottom:2px}
-.sec{background:var(--card);padding:1.3rem 1.8rem;border-top:.5px solid var(--border)}
-.sec-hdr{display:flex;align-items:center;gap:7px;margin-bottom:1.1rem}
-.sec-pip{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.sec-hdr h2{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--muted)}
-.field{margin-bottom:1.2rem}
+.pip{width:6px;height:6px;border-radius:50%;display:inline-block;margin-bottom:3px}
+.check{display:none;font-size:13px;margin-bottom:2px}
+.tab.done .pip{display:none}
+.tab.done .check{display:block}
+
+/* ── Section card ── */
+.sec{background:var(--card);padding:24px;border-top:1px solid var(--border);animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.sec-hdr{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sec-pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sec-hdr h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--text2);text-transform:uppercase}
+.sec-desc{font-size:14px;color:var(--text2);margin-bottom:20px;line-height:1.5}
+
+/* ── Field ── */
+.field{margin-bottom:20px}
 .field:last-child{margin-bottom:0}
-.field>label{display:block;font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;line-height:1.45}
-.qn{font-size:10px;color:var(--muted);margin-right:3px;font-weight:400}
-.req{color:var(--red);margin-left:1px}
-.div{height:.5px;background:var(--border);margin:1.1rem 0}
-.rgrp{display:flex;flex-direction:column;gap:5px}
-.ropt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:.5px solid var(--border);cursor:pointer;transition:all .15s;font-size:13px;color:var(--color-text-primary)}
-.ropt:hover{border-color:var(--navy);background:rgba(0,32,96,.03)}
-.ropt.sel{border-color:var(--navy);background:rgba(0,32,96,.05);font-weight:500}
-.rdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.field>label{display:block;font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.4}
+.qn{font-size:11px;font-weight:700;color:var(--text2);margin-right:4px;background:var(--surf);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+.req{color:var(--red);margin-left:2px}
+.hint{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px}
+
+.div{height:1px;background:var(--border);margin:20px 0}
+
+/* ── Error message ── */
+.err-msg{display:none;font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
+.err-msg.show{display:block}
+.field.invalid .err-msg{display:block}
+.field.invalid .rgrp,.field.invalid .srow{border-radius:8px;outline:2px solid var(--red);outline-offset:2px;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ── Radio options ── */
+.rgrp{display:flex;flex-direction:column;gap:6px}
+.ropt{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;font-size:14px;color:var(--text);user-select:none;-webkit-user-select:none}
+.ropt:hover{border-color:var(--navy);background:#F0F4FF}
+.ropt.sel{border-color:var(--navy);background:#EEF3FF;font-weight:600}
+.rdot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ropt:hover .rdot{border-color:var(--navy)}
 .ropt.sel .rdot{border-color:var(--navy);background:var(--navy)}
-.ri{width:5px;height:5px;border-radius:50%;background:#fff;display:none}
+.ri{width:6px;height:6px;border-radius:50%;background:#fff;display:none}
 .ropt.sel .ri{display:block}
-.srow{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
-.sb{width:42px;height:34px;border-radius:7px;border:.5px solid var(--border);background:var(--surf);cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;display:flex;align-items:center;justify-content:center}
-.sb:hover{border-color:var(--navy)}
-.sb.sel{color:#fff;border-width:1.5px}
-.slbl{display:flex;justify-content:space-between;margin-top:3px;font-size:10px;color:var(--muted)}
-textarea{width:100%;min-height:68px;border:.5px solid var(--border);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--color-text-primary);background:var(--card);resize:vertical;line-height:1.5}
-textarea:focus{outline:none;border-color:var(--navy)}
-textarea::placeholder{color:var(--muted);font-size:12px}
-.ftr{background:var(--card);border-radius:0 0 16px 16px;border-top:.5px solid var(--border);padding:1rem 1.8rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ftr-note{font-size:11px;color:var(--muted)}
-.ftr-note strong{color:var(--navy)}
+
+/* ── Scale (1-5) ── */
+.scale-wrap{margin-top:4px}
+.scale-labels{display:flex;justify-content:space-between;margin-bottom:8px}
+.scale-labels span{font-size:12px;color:var(--text2);max-width:45%;line-height:1.3}
+.scale-labels span:last-child{text-align:right}
+.srow{display:flex;gap:6px;flex-wrap:wrap}
+.sb{flex:1;min-width:44px;height:44px;border-radius:8px;border:1.5px solid var(--border);background:var(--surf);cursor:pointer;font-size:15px;font-weight:600;color:var(--text2);transition:all .15s;display:flex;align-items:center;justify-content:center;position:relative}
+.sb:hover{border-color:var(--navy);color:var(--navy);background:#F0F4FF}
+.sb.sel{color:#fff;border-width:2px;transform:scale(1.05)}
+.sb-lbl{display:block;text-align:center;font-size:11px;color:var(--text2);margin-top:4px}
+
+/* ── Textarea ── */
+textarea{width:100%;min-height:90px;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:inherit;font-size:14px;color:var(--text);background:var(--card);resize:vertical;line-height:1.5;transition:border-color .15s}
+textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,32,96,.08)}
+textarea::placeholder{color:var(--text2);font-size:13px}
+
+/* ── Footer ── */
+.ftr{background:var(--card);border-radius:0 0 16px 16px;border-top:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.ftr-info{display:flex;flex-direction:column;gap:2px}
+.step-lbl{font-size:14px;font-weight:700;color:var(--navy)}
+.req-lbl{font-size:12px;color:var(--text2)}
 .nav{display:flex;gap:8px}
-.bbk{padding:8px 16px;border-radius:8px;border:.5px solid var(--border);background:transparent;font-size:13px;font-weight:500;cursor:pointer;color:var(--color-text-primary);transition:all .15s}
-.bbk:hover{background:var(--surf)}
-.bnt{padding:8px 20px;border-radius:8px;border:none;background:var(--navy);font-size:13px;font-weight:500;cursor:pointer;color:#fff;transition:all .15s}
+.bbk{padding:10px 20px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-size:14px;font-weight:600;cursor:pointer;color:var(--text);transition:all .15s;min-height:44px}
+.bbk:hover{background:var(--surf);border-color:var(--text2)}
+.bnt{padding:10px 24px;border-radius:10px;border:none;background:var(--navy);font-size:14px;font-weight:600;cursor:pointer;color:#fff;transition:all .15s;min-height:44px;display:flex;align-items:center;gap:6px}
 .bnt:hover{background:#001540}
 .bnt:active{transform:scale(.98)}
-.ok{display:none;background:var(--color-background-success,#EAF7EF);border:.5px solid var(--color-border-success,#A2D9C0);border-radius:12px;padding:1.6rem;text-align:center;margin-top:1px}
-.ok h3{font-size:15px;font-weight:500;color:var(--color-text-success,#217346);margin-bottom:5px}
-.ok p{font-size:12px;color:var(--color-text-success,#217346);line-height:1.5}
+.bnt:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* ── Success ── */
+.ok{display:none;background:#fff;border-radius:16px;padding:48px 32px;text-align:center;margin-top:2px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.ok-icon{font-size:48px;margin-bottom:16px}
+.ok h3{font-size:20px;font-weight:700;color:var(--green);margin-bottom:8px}
+.ok p{font-size:14px;color:var(--text2);line-height:1.6;max-width:400px;margin:0 auto}
+
+/* ── Responsive ── */
+
+/* Remove outer gutter so the card fills the screen on mobile */
+@media(max-width:640px){
+  body{padding:0;overflow-x:hidden}
+}
+
+/* ── Mobile phones ── */
+@media(max-width:520px){
+
+  /* Content wrapper — extra bottom space for fixed footer */
+  .fw{padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px))}
+
+  /* Logo bar */
+  .logo-bar{border-radius:0;padding:10px 14px}
+  .logo-bar img{height:32px}
+  .logo-bar-tag{font-size:10px}
+
+  /* Header */
+  .fhdr{padding:18px 16px 14px}
+  .fhdr h1{font-size:18px}
+  .fhdr p{font-size:13px}
+
+  /* Tabs — shrink to fit 5 tabs without scrolling */
+  .tabs .tab{font-size:10px;min-width:0;padding:9px 4px;letter-spacing:0}
+  .pip{width:5px;height:5px;margin-bottom:2px}
+
+  /* Section */
+  .sec{padding:20px 14px}
+  .sec-desc{font-size:13px}
+
+  /* Field labels */
+  .field>label{font-size:14px}
+  .hint{font-size:12px}
+
+  /* Scale buttons — always stay in one row, taller touch target */
+  .srow{flex-wrap:nowrap;gap:5px}
+  .sb{min-width:0;height:50px;font-size:17px;border-radius:6px}
+  .scale-labels span{font-size:11px}
+
+  /* Radio options — bigger tap area */
+  .ropt{padding:13px 12px;font-size:14px}
+
+  /* Footer — fixed at bottom so Next is always visible */
+  .ftr{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    border-radius:0;
+    padding:10px 16px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+    flex-wrap:nowrap;
+    z-index:200;
+    box-shadow:0 -2px 18px rgba(0,0,0,.13);
+  }
+  .step-lbl{font-size:13px}
+  .req-lbl{font-size:11px}
+  .bbk{padding:10px 14px;font-size:13px;min-height:44px}
+  .bnt{padding:10px 18px;font-size:13px;min-height:44px}
+
+  /* Success screen */
+  .ok{border-radius:0;padding:36px 20px;margin-top:0}
+  .ok-icon{font-size:40px}
+  .ok h3{font-size:18px}
+}
+
+/* ── Very small phones (iPhone SE, Galaxy A series 360px) ── */
+@media(max-width:380px){
+  .logo-bar img{height:26px}
+  .fhdr h1{font-size:16px}
+  .fhdr p{font-size:12px}
+  .tabs .tab{font-size:9px;padding:8px 2px}
+  .sb{height:46px;font-size:15px}
+  .scale-labels span{font-size:10px}
+  .ropt{font-size:13px;padding:12px 10px}
+  .bbk{padding:10px 10px;font-size:12px}
+  .bnt{padding:10px 14px;font-size:12px}
+  .err-msg{font-size:11px}
+}
 </style>
+</head>
+<body>
 
 <div class="fw">
+  <!-- Logo bar -->
+  <div class="logo-bar">
+    <img src="Application_Logo_Well_360.png" alt="Well360 logo">
+    <span class="logo-bar-tag">Feedback Survey</span>
+  </div>
+
+  <!-- Header -->
   <div class="fhdr">
-    <div class="ftag">Well360 · 25-26J-255</div>
+    <div class="ftag">&#x1F4CB; 25-26J-255</div>
     <h1>User Feedback Survey</h1>
-    <p>Rate your experience with the full Well360 app. ~3 minutes.</p>
-    <div class="prog-wrap"><div class="prog" id="pb"></div></div>
+    <p>Help us improve Well360 by sharing your experience. Takes about 3 minutes.</p>
+    <p class="req-note">Fields marked <strong>*</strong> are required.</p>
+    <div class="prog-track">
+      <div class="prog-bar"><div class="prog-fill" id="pb"></div></div>
+      <div class="prog-pct" id="pct">0%</div>
+    </div>
   </div>
 
+  <!-- Tab navigation -->
   <div class="tabs" id="tabBar">
-    <button class="tab active" onclick="go(0)"><div class="pip" style="background:#888"></div><br>You</button>
-    <button class="tab" onclick="go(1)"><div class="pip" style="background:#1F6DB5"></div><br>Hydration</button>
-    <button class="tab" onclick="go(2)"><div class="pip" style="background:#217346"></div><br>Fitness</button>
-    <button class="tab" onclick="go(3)"><div class="pip" style="background:#7B2D8B"></div><br>Mental</button>
-    <button class="tab" onclick="go(4)"><div class="pip" style="background:#002060"></div><br>Overall</button>
+    <button class="tab active" onclick="go(0)">
+      <div class="check">&#x2713;</div><div class="pip" style="background:#888"></div><br>You
+    </button>
+    <button class="tab" onclick="go(1)">
+      <div class="check">&#x2713;</div><div class="pip" style="background:#1F6DB5"></div><br>Hydration
+    </button>
+    <button class="tab" onclick="go(2)">
+      <div class="check">&#x2713;</div><div class="pip" style="background:#217346"></div><br>Fitness
+    </button>
+    <button class="tab" onclick="go(3)">
+      <div class="check">&#x2713;</div><div class="pip" style="background:#7B2D8B"></div><br>Mental
+    </button>
+    <button class="tab" onclick="go(4)">
+      <div class="check">&#x2713;</div><div class="pip" style="background:#002060"></div><br>Overall
+    </button>
   </div>
 
+  <!-- Page 0: About You -->
   <div id="p0">
     <div class="sec">
-      <div class="sec-hdr"><div class="sec-pip" style="background:#888"></div><h2>ABOUT YOU</h2></div>
-      <div class="field">
-        <label><span class="qn">Q1</span>Age range<span class="req">*</span></label>
+      <div class="sec-hdr"><div class="sec-pip" style="background:#888"></div><h2>About You</h2></div>
+      <p class="sec-desc">A couple of quick questions to help us understand our users.</p>
+
+      <div class="field" id="f-q1">
+        <label><span class="qn">Q1</span> What is your age range? <span class="req">*</span></label>
         <div class="rgrp" id="q1">
-          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>Under 18</div>
-          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>18–24</div>
-          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>25–34</div>
-          <div class="ropt" onclick="pick(this,'q1')"><div class="rdot"><div class="ri"></div></div>35+</div>
+          <div class="ropt" onclick="pick(this,'q1','f-q1')"><div class="rdot"><div class="ri"></div></div>Under 18</div>
+          <div class="ropt" onclick="pick(this,'q1','f-q1')"><div class="rdot"><div class="ri"></div></div>18 – 24</div>
+          <div class="ropt" onclick="pick(this,'q1','f-q1')"><div class="rdot"><div class="ri"></div></div>25 – 34</div>
+          <div class="ropt" onclick="pick(this,'q1','f-q1')"><div class="rdot"><div class="ri"></div></div>35 or older</div>
         </div>
+        <div class="err-msg">Please select your age range to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q2</span>How often do you use health or fitness apps?<span class="req">*</span></label>
+
+      <div class="field" id="f-q2">
+        <label><span class="qn">Q2</span> How often do you use health or fitness apps? <span class="req">*</span></label>
         <div class="rgrp" id="q2">
-          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Never / Rarely</div>
-          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Occasionally (monthly)</div>
-          <div class="ropt" onclick="pick(this,'q2')"><div class="rdot"><div class="ri"></div></div>Regularly (weekly or more)</div>
+          <div class="ropt" onclick="pick(this,'q2','f-q2')"><div class="rdot"><div class="ri"></div></div>Never or rarely</div>
+          <div class="ropt" onclick="pick(this,'q2','f-q2')"><div class="rdot"><div class="ri"></div></div>Occasionally (a few times a month)</div>
+          <div class="ropt" onclick="pick(this,'q2','f-q2')"><div class="rdot"><div class="ri"></div></div>Regularly (weekly or more)</div>
         </div>
+        <div class="err-msg">Please select an option to continue.</div>
       </div>
     </div>
   </div>
 
+  <!-- Page 1: Hydration -->
   <div id="p1" style="display:none">
     <div class="sec">
-      <div class="sec-hdr"><div class="sec-pip" style="background:#1F6DB5"></div><h2>HYDRATION MODULE</h2></div>
-      <div class="field">
-        <label><span class="qn">Q3</span>The 4-hour hydration risk predictions felt accurate<span class="req">*</span></label>
-        <div class="srow" id="q3" data-c="#1F6DB5"></div>
-        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
-      </div>
-      <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q4</span>The lip scan correctly detected my hydration level<span class="req">*</span></label>
-        <div class="rgrp" id="q4">
-          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Always / mostly correct</div>
-          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Sometimes correct</div>
-          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Rarely correct</div>
-          <div class="ropt" onclick="pick(this,'q4')"><div class="rdot"><div class="ri"></div></div>Did not use lip scan</div>
+      <div class="sec-hdr"><div class="sec-pip" style="background:#1F6DB5"></div><h2>Hydration Module</h2></div>
+      <p class="sec-desc">Rate how well the hydration features worked for you. Use the 1–5 scale: <strong>1</strong> = strongly disagree / never, <strong>5</strong> = strongly agree / always.</p>
+
+      <div class="field" id="f-q3">
+        <label><span class="qn">Q3</span> The 4-hour hydration risk predictions felt accurate. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+          <div class="srow" id="q3" data-c="#1F6DB5" data-fid="f-q3"></div>
         </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q5</span>The recommendations were personalised and actionable<span class="req">*</span></label>
-        <div class="srow" id="q5" data-c="#1F6DB5"></div>
-        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+
+      <div class="field" id="f-q4">
+        <label><span class="qn">Q4</span> The lip scan correctly detected my hydration level. <span class="req">*</span></label>
+        <div class="rgrp" id="q4">
+          <div class="ropt" onclick="pick(this,'q4','f-q4')"><div class="rdot"><div class="ri"></div></div>Always or mostly correct</div>
+          <div class="ropt" onclick="pick(this,'q4','f-q4')"><div class="rdot"><div class="ri"></div></div>Sometimes correct</div>
+          <div class="ropt" onclick="pick(this,'q4','f-q4')"><div class="rdot"><div class="ri"></div></div>Rarely correct</div>
+          <div class="ropt" onclick="pick(this,'q4','f-q4')"><div class="rdot"><div class="ri"></div></div>I did not use the lip scan</div>
+        </div>
+        <div class="err-msg">Please select an option to continue.</div>
+      </div>
+
+      <div class="div"></div>
+
+      <div class="field" id="f-q5">
+        <label><span class="qn">Q5</span> The recommendations were personalized and actionable. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+          <div class="srow" id="q5" data-c="#1F6DB5" data-fid="f-q5"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
     </div>
   </div>
 
+  <!-- Page 2: Fitness -->
   <div id="p2" style="display:none">
     <div class="sec">
-      <div class="sec-hdr"><div class="sec-pip" style="background:#217346"></div><h2>FITNESS MODULE</h2></div>
-      <div class="field">
-        <label><span class="qn">Q6</span>The app correctly identified my exercise type<span class="req">*</span></label>
-        <div class="srow" id="q6" data-c="#217346"></div>
-        <div class="slbl"><span>Never</span><span>Always</span></div>
+      <div class="sec-hdr"><div class="sec-pip" style="background:#217346"></div><h2>Fitness Module</h2></div>
+      <p class="sec-desc">Tell us how accurate the fitness tracking and form analysis was during your workouts.</p>
+
+      <div class="field" id="f-q6">
+        <label><span class="qn">Q6</span> The app correctly identified my exercise type. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Never correct</span><span>Always correct</span></div>
+          <div class="srow" id="q6" data-c="#217346" data-fid="f-q6"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q7</span>The correct / incorrect form verdict matched my actual technique<span class="req">*</span></label>
-        <div class="srow" id="q7" data-c="#217346"></div>
-        <div class="slbl"><span>Very inaccurate</span><span>Very accurate</span></div>
+
+      <div class="field" id="f-q7">
+        <label><span class="qn">Q7</span> The correct / incorrect form verdict matched my actual technique. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Very inaccurate</span><span>Very accurate</span></div>
+          <div class="srow" id="q7" data-c="#217346" data-fid="f-q7"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q8</span>The SHAP joint heatmap helped me understand which joints to correct<span class="req">*</span></label>
-        <div class="srow" id="q8" data-c="#217346"></div>
-        <div class="slbl"><span>Not helpful</span><span>Very helpful</span></div>
+
+      <div class="field" id="f-q8">
+        <label>
+          <span class="qn">Q8</span> The joint heatmap helped me understand which joints to correct. <span class="req">*</span>
+          <span class="hint">The color-coded body map shown after each exercise set.</span>
+        </label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not helpful at all</span><span>Extremely helpful</span></div>
+          <div class="srow" id="q8" data-c="#217346" data-fid="f-q8"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
     </div>
   </div>
 
+  <!-- Page 3: Mental Health -->
   <div id="p3" style="display:none">
     <div class="sec">
-      <div class="sec-hdr"><div class="sec-pip" style="background:#7B2D8B"></div><h2>MENTAL HEALTH MODULE</h2></div>
-      <div class="field">
-        <label><span class="qn">Q9</span>The facial and audio emotion detection matched my actual emotional state<span class="req">*</span></label>
-        <div class="srow" id="q9" data-c="#7B2D8B"></div>
-        <div class="slbl"><span>Very inaccurate</span><span>Very accurate</span></div>
+      <div class="sec-hdr"><div class="sec-pip" style="background:#7B2D8B"></div><h2>Mental Health Module</h2></div>
+      <p class="sec-desc">Share how well the app detected and responded to your emotional state.</p>
+
+      <div class="field" id="f-q9">
+        <label>
+          <span class="qn">Q9</span> The facial and audio emotion detection matched my actual emotional state. <span class="req">*</span>
+          <span class="hint">Based on your camera and microphone readings.</span>
+        </label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Very inaccurate</span><span>Very accurate</span></div>
+          <div class="srow" id="q9" data-c="#7B2D8B" data-fid="f-q9"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q10</span>The stress probability score reflected my real stress level<span class="req">*</span></label>
-        <div class="srow" id="q10" data-c="#7B2D8B"></div>
-        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+
+      <div class="field" id="f-q10">
+        <label><span class="qn">Q10</span> The stress probability score reflected my real stress level. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+          <div class="srow" id="q10" data-c="#7B2D8B" data-fid="f-q10"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q11</span>The wellness recommendations were relevant to my emotional state<span class="req">*</span></label>
-        <div class="srow" id="q11" data-c="#7B2D8B"></div>
-        <div class="slbl"><span>Not relevant</span><span>Very relevant</span></div>
+
+      <div class="field" id="f-q11">
+        <label><span class="qn">Q11</span> The wellness recommendations were relevant to my emotional state. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Not relevant</span><span>Very relevant</span></div>
+          <div class="srow" id="q11" data-c="#7B2D8B" data-fid="f-q11"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
     </div>
   </div>
 
+  <!-- Page 4: Overall -->
   <div id="p4" style="display:none">
     <div class="sec">
-      <div class="sec-hdr"><div class="sec-pip" style="background:#002060"></div><h2>OVERALL</h2></div>
-      <div class="field">
-        <label><span class="qn">Q12</span>The app was easy to use overall<span class="req">*</span></label>
-        <div class="srow" id="q12" data-c="#002060"></div>
-        <div class="slbl"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      <div class="sec-hdr"><div class="sec-pip" style="background:#002060"></div><h2>Overall Experience</h2></div>
+      <p class="sec-desc">Your last few questions — almost done! Rate your overall experience with Well360.</p>
+
+      <div class="field" id="f-q12">
+        <label><span class="qn">Q12</span> The app was easy to use overall. <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+          <div class="srow" id="q12" data-c="#002060" data-fid="f-q12"></div>
+        </div>
+        <div class="err-msg">Please rate this item to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q13</span>Overall satisfaction with Well360<span class="req">*</span></label>
-        <div class="srow" id="q13" data-c="#002060"></div>
-        <div class="slbl"><span>Very dissatisfied</span><span>Very satisfied</span></div>
+
+      <div class="field" id="f-q13">
+        <label><span class="qn">Q13</span> Overall, how satisfied are you with Well360? <span class="req">*</span></label>
+        <div class="scale-wrap">
+          <div class="scale-labels"><span>Very dissatisfied</span><span>Very satisfied</span></div>
+          <div class="srow" id="q13" data-c="#002060" data-fid="f-q13"></div>
+        </div>
+        <div class="err-msg">Please rate your overall satisfaction to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q14</span>Which module did you find most useful?<span class="req">*</span></label>
+
+      <div class="field" id="f-q14">
+        <label><span class="qn">Q14</span> Which module did you find most useful? <span class="req">*</span></label>
         <div class="rgrp" id="q14">
-          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Hydration Management</div>
-          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Fitness Form Analysis</div>
-          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>Mental Health Assessment</div>
-          <div class="ropt" onclick="pick(this,'q14')"><div class="rdot"><div class="ri"></div></div>All equally useful</div>
+          <div class="ropt" onclick="pick(this,'q14','f-q14')"><div class="rdot"><div class="ri"></div></div>Hydration Management</div>
+          <div class="ropt" onclick="pick(this,'q14','f-q14')"><div class="rdot"><div class="ri"></div></div>Fitness Form Analysis</div>
+          <div class="ropt" onclick="pick(this,'q14','f-q14')"><div class="rdot"><div class="ri"></div></div>Mental Health Assessment</div>
+          <div class="ropt" onclick="pick(this,'q14','f-q14')"><div class="rdot"><div class="ri"></div></div>All equally useful</div>
         </div>
+        <div class="err-msg">Please select an option to continue.</div>
       </div>
+
       <div class="div"></div>
-      <div class="field">
-        <label><span class="qn">Q15</span>I would recommend Well360 to others<span class="req">*</span></label>
+
+      <div class="field" id="f-q15">
+        <label><span class="qn">Q15</span> I would recommend Well360 to others. <span class="req">*</span></label>
         <div class="rgrp" id="q15">
-          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Definitely yes</div>
-          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Probably yes</div>
-          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Not sure</div>
-          <div class="ropt" onclick="pick(this,'q15')"><div class="rdot"><div class="ri"></div></div>Probably not</div>
+          <div class="ropt" onclick="pick(this,'q15','f-q15')"><div class="rdot"><div class="ri"></div></div>Definitely yes</div>
+          <div class="ropt" onclick="pick(this,'q15','f-q15')"><div class="rdot"><div class="ri"></div></div>Probably yes</div>
+          <div class="ropt" onclick="pick(this,'q15','f-q15')"><div class="rdot"><div class="ri"></div></div>Not sure</div>
+          <div class="ropt" onclick="pick(this,'q15','f-q15')"><div class="rdot"><div class="ri"></div></div>Probably not</div>
         </div>
+        <div class="err-msg">Please select an option to continue.</div>
       </div>
+
       <div class="div"></div>
+
       <div class="field">
-        <label><span class="qn">Q16</span>Any suggestions or comments? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-        <textarea id="q16" placeholder="What worked well, what could be improved…"></textarea>
+        <label><span class="qn">Q16</span> Any suggestions or comments? <span style="font-weight:400;color:var(--text2)">(optional)</span></label>
+        <textarea id="q16" placeholder="What worked well? What could be improved? Any other thoughts…" rows="4"></textarea>
       </div>
     </div>
   </div>
 
-  <div class="ftr">
-    <div class="ftr-note"><strong id="stepLbl">Step 1 of 5</strong> — <span id="reqLbl">2 required</span></div>
+  <!-- Footer -->
+  <div class="ftr" id="ftrBar">
+    <div class="ftr-info">
+      <div class="step-lbl" id="stepLbl">Step 1 of 5</div>
+      <div class="req-lbl" id="reqLbl">0 of 2 answered</div>
+    </div>
     <div class="nav">
-      <button class="bbk" id="btnB" onclick="prev()" style="display:none">Back</button>
-      <button class="bnt" id="btnN" onclick="next()">Next</button>
+      <button class="bbk" id="btnB" onclick="prev()" style="display:none">&#8592; Back</button>
+      <button class="bnt" id="btnN" onclick="next()">Next &#8594;</button>
     </div>
   </div>
 
+  <!-- Success screen -->
   <div class="ok" id="okBox">
+    <img src="Application_Logo_Well_360.png" alt="Well360" style="height:64px;width:auto;margin:0 auto 20px;display:block">
+    <div class="ok-icon">&#x2705;</div>
     <h3>Thank you — feedback submitted!</h3>
-    <p>Your responses will be used to improve Well360's AI models and user experience, and included in the final project report.</p>
+    <p>Your responses will help improve Well360's AI models and user experience, and will be included in the final project report.</p>
   </div>
 </div>
 
 <script>
-const A={};
-let cur=0;
-const REQ={0:['q1','q2'],1:['q3','q4','q5'],2:['q6','q7','q8'],3:['q9','q10','q11'],4:['q12','q13','q14','q15']};
+const A = {};
+let cur = 0;
 
-function buildScales(){
-  document.querySelectorAll('.srow').forEach(row=>{
-    const id=row.id,c=row.dataset.c||'#002060';
-    for(let i=1;i<=5;i++){
-      const b=document.createElement('button');
-      b.className='sb';b.textContent=i;b.dataset.v=i;
-      b.onclick=()=>{
-        A[id]=i;
-        row.querySelectorAll('.sb').forEach((x,xi)=>{
-          if(xi+1<=i){x.classList.add('sel');x.style.background=c;x.style.borderColor=c;}
-          else{x.classList.remove('sel');x.style.background='';x.style.borderColor='';}
+const REQ = {
+  0: ['q1','q2'],
+  1: ['q3','q4','q5'],
+  2: ['q6','q7','q8'],
+  3: ['q9','q10','q11'],
+  4: ['q12','q13','q14','q15']
+};
+
+function buildScales() {
+  document.querySelectorAll('.srow').forEach(row => {
+    const id = row.id;
+    const c  = row.dataset.c || '#002060';
+    for (let i = 1; i <= 5; i++) {
+      const b = document.createElement('button');
+      b.className   = 'sb';
+      b.textContent = i;
+      b.dataset.v   = i;
+      b.title       = `${i} out of 5`;
+      b.setAttribute('aria-label', `${i} out of 5`);
+      b.onclick = () => {
+        A[id] = i;
+        const fid = row.dataset.fid;
+        if (fid) clearError(fid);
+        row.querySelectorAll('.sb').forEach((x, xi) => {
+          if (xi + 1 <= i) {
+            x.classList.add('sel');
+            x.style.background   = c;
+            x.style.borderColor  = c;
+            x.style.color        = '#fff';
+          } else {
+            x.classList.remove('sel');
+            x.style.background  = '';
+            x.style.borderColor = '';
+            x.style.color       = '';
+          }
         });
         upd();
       };
@@ -253,98 +525,105 @@ function buildScales(){
   });
 }
 
-function pick(el,gid){
-  document.querySelectorAll(`#${gid} .ropt`).forEach(o=>o.classList.remove('sel'));
+function pick(el, gid, fid) {
+  document.querySelectorAll(`#${gid} .ropt`).forEach(o => o.classList.remove('sel'));
   el.classList.add('sel');
-  A[gid]=el.textContent.trim();
+  A[gid] = el.textContent.trim();
+  if (fid) clearError(fid);
   upd();
 }
 
-function answered(step){return (REQ[step]||[]).filter(id=>A[id]).length;}
-
-function upd(){
-  const reqs=REQ[cur]||[];
-  document.getElementById('stepLbl').textContent=`Step ${cur+1} of 5`;
-  document.getElementById('reqLbl').textContent=`${answered(cur)} / ${reqs.length} answered`;
-  const total=Object.values(REQ).flat().length;
-  const done=Object.values(REQ).reduce((s,rs,i)=>s+(i<cur?rs.length:answered(i)),0);
-  document.getElementById('pb').style.width=Math.round((done/total)*100)+'%';
+function clearError(fid) {
+  const f = document.getElementById(fid);
+  if (f) f.classList.remove('invalid');
 }
 
-function go(n){
-  document.getElementById('p'+cur).style.display='none';
-  document.getElementById('p'+n).style.display='block';
-  cur=n;
-  document.querySelectorAll('.tab').forEach((t,i)=>{
-    t.classList.remove('active','done');
-    if(i<n)t.classList.add('done');
-    if(i===n)t.classList.add('active');
+function answered(step) {
+  return (REQ[step] || []).filter(id => A[id]).length;
+}
+
+function upd() {
+  const reqs  = REQ[cur] || [];
+  const ans   = answered(cur);
+  document.getElementById('stepLbl').textContent = `Step ${cur + 1} of 5`;
+  document.getElementById('reqLbl').textContent  = `${ans} of ${reqs.length} answered`;
+
+  const total = Object.values(REQ).flat().length;
+  const done  = Object.values(REQ).reduce((s, rs, i) => s + (i < cur ? rs.length : answered(i)), 0);
+  const pct   = Math.round((done / total) * 100);
+  document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+}
+
+function go(n) {
+  document.getElementById('p' + cur).style.display = 'none';
+  document.getElementById('p' + n).style.display   = 'block';
+  cur = n;
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.remove('active', 'done');
+    if (i < n)  t.classList.add('done');
+    if (i === n) t.classList.add('active');
   });
-  document.getElementById('btnB').style.display=n===0?'none':'inline-block';
-  document.getElementById('btnN').textContent=n===4?'Submit':'Next';
+  document.getElementById('btnB').style.display = n === 0 ? 'none' : 'inline-block';
+  const btnN = document.getElementById('btnN');
+  btnN.textContent = n === 4 ? '&#x2713; Submit' : 'Next &#8594;';
+  btnN.innerHTML   = n === 4 ? '&#x2713; Submit' : 'Next &#8594;';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   upd();
 }
 
-function next(){
-  const miss=(REQ[cur]||[]).filter(id=>!A[id]);
-  if(miss.length){
-    const el=document.getElementById(miss[0]);
-    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--red)';setTimeout(()=>el.style.outline='',1600);}
+function next() {
+  const missing = (REQ[cur] || []).filter(id => !A[id]);
+  if (missing.length) {
+    // Show inline error on first missing field and highlight all
+    missing.forEach(id => {
+      const fid = 'f-' + id;
+      const f   = document.getElementById(fid);
+      if (f) f.classList.add('invalid');
+    });
+    // Scroll to first missing
+    const firstEl = document.getElementById('f-' + missing[0]);
+    if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  if(cur===4){submit();return;}
-  go(cur+1);
+  if (cur === 4) { submit(); return; }
+  go(cur + 1);
 }
 
-function prev(){if(cur>0)go(cur-1);}
+function prev() {
+  if (cur > 0) go(cur - 1);
+}
 
-function submit(){
-  // Capture Q16 (optional comments)
+function submit() {
   const q16 = document.getElementById('q16');
-  if(q16) A['q16'] = q16.value;
-  
-  // Update button to show loading
-  const btnN = document.getElementById('btnN');
-  const oldText = btnN.textContent;
-  btnN.textContent = 'Submitting...';
-  btnN.disabled = true;
+  if (q16) A['q16'] = q16.value;
 
-  // IMPORTANT: Replace this URL with your Google Apps Script Web App URL
+  const btnN = document.getElementById('btnN');
+  btnN.innerHTML  = 'Submitting…';
+  btnN.disabled   = true;
+
   const scriptURL = 'https://script.google.com/macros/s/AKfycbwHcYt49cCWE1kEoO7nXuhkbsniHiG1_2syxae0hUtret4yW1e9PVXEEIjICT2Z3Xxu8Q/exec';
 
-  // Convert answers to FormData
   const formData = new FormData();
   formData.append('timestamp', new Date().toISOString());
-  for (const key in A) {
-    formData.append(key, A[key]);
-  }
+  for (const key in A) formData.append(key, A[key]);
 
-  // If you haven't put your URL yet, just show success directly for testing
-  if (scriptURL === 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL_HERE') {
-    console.log("Mock Submission. Data that would be sent:", Object.fromEntries(formData));
-    showSuccess();
-    return;
-  }
-
-  // Send data to Google Sheets
   fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
-    .then(() => {
-      showSuccess();
-    })
-    .catch(error => {
-      console.error('Error!', error.message);
-      // Even if there's a network issue we show success to avoid blocking the user
-      showSuccess();
-    });
+    .then(() => showSuccess())
+    .catch(() => showSuccess());
 }
 
 function showSuccess() {
-  document.getElementById('p4').style.display='none';
-  document.querySelector('.ftr').style.display='none';
-  document.getElementById('okBox').style.display='block';
-  document.getElementById('pb').style.width='100%';
-  document.getElementById('pb').style.background='var(--color-text-success,#217346)';
+  document.getElementById('p4').style.display        = 'none';
+  document.getElementById('ftrBar').style.display    = 'none';
+  document.getElementById('okBox').style.display     = 'block';
+  document.getElementById('pb').style.width          = '100%';
+  document.getElementById('pb').style.background     = '#217346';
+  document.getElementById('pct').textContent         = '100%';
 }
 
-buildScales();upd();
+buildScales();
+upd();
 </script>
+</body>
+</html>
